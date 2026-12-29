@@ -1,0 +1,6 @@
+{
+  "name": "DRIP COFFEE",
+  "description": "Phần mềm quản lý quán cà phê DRIP COFFEE — The Cup That Connects Us. Nền tảng quản trị hiện đại, tối giản, lưu trữ dữ liệu cục bộ bằng LocalStorage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

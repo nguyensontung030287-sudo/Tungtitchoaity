@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-coffee: #3b2924;
+  --color-coffee-light: #4e3933;
+  --color-caramel: #a87952;
+  --color-caramel-light: #c49368;
+  --color-cream: #f5f0e8;
+  --color-sage: #7b8b68;
+  --color-sage-light: #93a47e;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #f5f0e8;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #ede6da;
+    --text-primary: #3b2924;
+    --text-secondary: #68554d;
+    --border-line: #e4dbd0;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-canvas: #171210;
+    --bg-surface: #221b18;
+    --bg-surface-muted: #2d2420;
+    --text-primary: #f5f0e8;
+    --text-secondary: #b9aca1;
+    --border-line: #362b26;
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbar for sidebar and tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 121, 82, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 121, 82, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body.printing-invoice {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-invoice > *:not(.invoice-print-portal) {
+    display: none !important;
+  }
+
+  .invoice-print-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .invoice-print-dialog {
+    max-height: none !important;
+    max-width: none !important;
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .invoice-print-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  .invoice-paper {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .invoice-paper-80mm {
+    width: 76mm !important;
+    padding: 2mm 1.5mm !important;
+  }
+
+  .invoice-paper-a5 {
+    width: 132mm !important;
+    padding: 6mm 6mm !important;
+  }
+
+  .invoice-paper-a4 {
+    width: 186mm !important;
+    padding: 8mm 8mm !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
